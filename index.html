@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notion 授权中转</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f7f6f3;
+        }
+        .container {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>正在跳回 Autoglm...</h1>
+        <p>如果没有自动打开，请点击下方按钮</p>
+        <a id="openAppBtn" href="" style="display: inline-block; margin-top: 1rem; padding: 0.8rem 1.5rem; background: #2563eb; color: white; border-radius: 8px; text-decoration: none;">
+            打开 Autoglm
+        </a>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const code = urlParams.get('code');
+        const error = urlParams.get('error');
+
+        let appUrl = "";
+        if (code) {
+            appUrl = `autoglm://notion-callback?code=${encodeURIComponent(code)}`;
+        } else if (error) {
+            appUrl = `autoglm://notion-callback?error=${encodeURIComponent(error)}`;
+        } else {
+            document.querySelector('h1').textContent = "无效的授权请求";
+            document.querySelector('p').textContent = "缺少必要的参数";
+            document.getElementById('openAppBtn').style.display = 'none';
+        }
+
+        if (appUrl) {
+            document.getElementById('openAppBtn').href = appUrl;
+            window.location.href = appUrl;
+        }
+    </script>
+</body>
+</html>
